@@ -1,27 +1,27 @@
 # Hi, I'm Francesco
 
-I build and secure Azure DevOps platforms, and write open source tools that catch what pipelines leak.
+I'm a DevOps engineer in Italy. I work across Azure, AWS and on-premises infrastructure, with a focus on CI/CD security.
 
-At work I led a migration from Azure DevOps Server to Services: 285 projects and about 1,000 build agents.
-What I learn there, I turn into tools anyone can run.
+I led a migration from Azure DevOps Server to Services: 285 projects and about 1,000 build agents. I automate infrastructure with Terraform, Ansible, PowerShell and Python, and
+coordinate vulnerability management and patching with SecOps.
 
-## What I build
+## Can a pull request disable its own security check?
 
-**[adotaint](https://github.com/cescomar/adotaint)** finds injection and exposed credentials in Azure Pipelines YAML.
-It follows a branch name or a parameter through variables and templates to the script that runs it, and flags AI agents
-that run within reach of pipeline credentials. One offline binary. When it cannot read something, it says so.
+I opened one that added a command injection and turned off the rule that detects it. Two optional checks ran on the same merge commit. The one that read its configuration from the pull
+request passed. The one configured in a separate repository failed.
 
-**[adoscope](https://github.com/cescomar/adoscope)** audits the security and governance of an Azure DevOps organization, read-only:
-credentials open to every pipeline, production without approvals, full-access tokens, unused paid licenses.
-Each security check maps to the [OWASP Top 10 CI/CD Security Risks](https://owasp.org/www-project-top-10-ci-cd-security-risks/).
-On the [PowerShell Gallery](https://www.powershellgallery.com/packages/adoscope).
+So the check has to live where the author can't change it. [How I set it up](https://github.com/cescomar/adotaint/blob/main/docs/azure-pipelines.md#6-decide-who-can-change-the-check)
 
-## Contributions in review
+## Tools I build
 
-- [Checkov #7881](https://github.com/bridgecrewio/checkov/pull/7881): version ranges no longer select pre-release Terraform modules
-- [poutine #474](https://github.com/boostsecurityio/poutine/pull/474): find `System.Debug` in Azure Pipelines whatever its case, also in stages and jobs
+- [adotaint](https://github.com/cescomar/adotaint) is an offline scanner for Azure Pipelines YAML, written in Go. It follows untrusted input through variables and templates into
+scripts, and flags AI agents that run within reach of pipeline credentials.
+- [adoscope](https://github.com/cescomar/adoscope) is a read-only audit of Azure DevOps organizations, written in PowerShell. It flags, for example, service connections open to every
+pipeline in a project and production environments without approvals.
 
-## Get in touch
+## Open pull requests
 
-Azure DevOps, CI/CD security, or a pipeline my tools get wrong: [LinkedIn](https://www.linkedin.com/in/francesco-marotta-10-2k/),
-or an issue in the repository.
+- [Checkov](https://github.com/bridgecrewio/checkov/pull/7881): exclude pre-release Terraform modules from version ranges
+- [poutine](https://github.com/boostsecurityio/poutine/pull/474): detect `System.Debug` in any case, also in stages and jobs
+
+Want to talk about CI/CD security or platform engineering? [Find me on LinkedIn](https://www.linkedin.com/in/francesco-marotta-10-2k/).
